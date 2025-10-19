@@ -1,0 +1,27 @@
+{% extends "fefu_lab/base.html" %}
+
+{% block title %}Главная страница - ДВФУ{% endblock %}
+
+{% block content %}
+<h2>Добро пожаловать в ДВФУ!</h2>
+<p>Это главная страница нашего веб-приложения, созданного в рамках лабораторной работы.</p>
+
+<div class="student-info">
+    <h3>Быстрый доступ к профилям студентов:</h3>
+    <ul>
+        <li><a href="{% url 'student_profile' student_id=1 %}">Профиль студента 1</a></li>
+        <li><a href="{% url 'student_profile' student_id=2 %}">Профиль студента 2</a></li>
+        <li><a href="{% url 'student_profile' student_id=3 %}">Профиль студента 3</a></li>
+    </ul>
+</div>
+
+<h3>О проекте</h3>
+<p>Данное веб-приложение демонстрирует:</p>
+<ul>
+    <li>Работу с Django framework</li>
+    <li>Систему маршрутизации URL</li>
+    <li>Статические и динамические страницы</li>
+    <li>Обработку ошибок (404)</li>
+    <li>Использование HTML шаблонов</li>
+</ul>
+{% endblock %}

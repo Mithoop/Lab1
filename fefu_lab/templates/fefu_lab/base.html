@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ДВФУ - Веб-приложение{% endblock %}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+        .header {
+            background-color: #0056b3;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+        .nav {
+            background-color: #003d82;
+            padding: 0.5rem;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 1rem;
+            padding: 0.5rem 1rem;
+        }
+        .nav a:hover {
+            background-color: #002a5c;
+            border-radius: 3px;
+        }
+        .content {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .footer {
+            text-align: center;
+            padding: 1rem;
+            background-color: #003d82;
+            color: white;
+            margin-top: 2rem;
+        }
+        .student-info {
+            background: #e8f4fd;
+            padding: 1rem;
+            border-left: 4px solid #0056b3;
+            margin: 1rem 0;
+        }
+        .error {
+            background: #ffe6e6;
+            padding: 1rem;
+            border-left: 4px solid #ff0000;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Дальневосточный федеральный университет</h1>
+    </div>
+    
+    <div class="nav">
+        <a href="{% url 'home' %}">Главная</a>
+        <a href="{% url 'about' %}">О нас</a>
+        <a href="{% url 'contact' %}">Контакты</a>
+        <a href="{% url 'student_profile' student_id=1 %}">Пример студента</a>
+    </div>
+    
+    <div class="content">
+        {% block content %}
+        <!-- Содержимое страниц будет здесь -->
+        {% endblock %}
+    </div>
+    
+    <div class="footer">
+        <p>&copy; 2025 ДВФУ. Лабораторная работа по веб-технологиям.</p>
+    </div>
+</body>
+</html>

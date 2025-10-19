@@ -1,0 +1,24 @@
+{% extends "fefu_lab/base.html" %}
+
+{% block title %}Профиль студента {{ student_id }} - ДВФУ{% endblock %}
+
+{% block content %}
+<h2>Профиль студента</h2>
+
+<div class="student-info">
+    <p><strong>ID студента:</strong> {{ student_id }}</p>
+    <p><strong>ФИО:</strong> {{ student_data.name }}</p>
+    <p><strong>Группа:</strong> {{ student_data.group }}</p>
+    <p><strong>Факультет:</strong> {{ student_data.faculty }}</p>
+    <p><strong>Курс:</strong> {{ student_data.course }}</p>
+</div>
+
+<h3>Успеваемость:</h3>
+<ul>
+    {% for subject, grade in student_data.grades.items %}
+    <li>{{ subject }}: {{ grade }}</li>
+    {% endfor %}
+</ul>
+
+<p><a href="{% url 'home' %}">← Вернуться на главную страницу</a></p>
+{% endblock %}
